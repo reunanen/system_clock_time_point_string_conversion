@@ -8,6 +8,7 @@
 
 #include <sstream>
 #include <iomanip>
+#include <locale>
 #include <assert.h>
 
 namespace system_clock_time_point_string_conversion {
@@ -15,10 +16,11 @@ namespace system_clock_time_point_string_conversion {
     std::string to_string(const std::chrono::system_clock::time_point& time_point, char dateTimeSeparator)
     {
         std::ostringstream oss;
+        oss.imbue(std::locale::classic());
 
         const time_t t = std::chrono::system_clock::to_time_t(time_point);
 
-        const char* put_time_format = "%Y-%m-%d %X";
+        const char* put_time_format = "%Y-%m-%d %H:%M:%S";
 
 #ifdef _MSC_VER
         std::tm tm;
